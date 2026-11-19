@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 ShopMart
 
-## Getting Started
+A full e-commerce storefront built with **Next.js 15 App Router**, **TypeScript** and **Tailwind CSS v4**. It covers the complete shopping flow: browsing and filtering products, cart, wishlist, authentication, checkout with online payment or cash on delivery, and order history.
 
-First, run the development server:
+**[🔗 Live Demo](https://shop-mart-tawny.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=flat&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat&logo=shadcnui&logoColor=white)
+
+---
+
+## ✨ Features
+
+- **Product catalog**: product listing, product details pages, and filtering by **category** and **brand** through URL search params.
+- **Featured carousels**: autoplaying product sliders built on Embla Carousel.
+- **Authentication**: sign up and sign in, with the session kept in a typed `AuthContext`.
+- **Cart**: add items, update quantities, remove items and clear the cart, all synced with the API, with the cart count shared through `CartContext`.
+- **Wishlist**: save products for later.
+- **Checkout**: **online payment** (redirects to a hosted checkout session) or **cash on delivery**.
+- **Orders & profile**: an order history page (`/allorders`) and a profile page where users can update their account details.
+- **Dark / light theme**: a theme toggle with persisted preference.
+- **UX details**: route-level `loading.tsx`, a custom `not-found` page, and toast notifications.
+
+## 🧱 Tech Stack
+
+| Area | Tools |
+|------|-------|
+| Framework | Next.js 15 (App Router, Turbopack), React 19 |
+| Language | TypeScript (typed interfaces for products, cart and categories) |
+| Styling | Tailwind CSS v4, `tw-animate-css` |
+| UI components | shadcn/ui on Radix primitives (Dialog, Dropdown, Tabs, Navigation Menu) |
+| State | React Context (Auth, Cart, Wishlist, Theme) |
+| Other | Embla Carousel, Lucide icons, react-hot-toast |
+
+## 📂 Project Structure
+
+```
+src/
+├── app/
+│   ├── (pages)/            # Route group: products, categories, brands, cart,
+│   │                       # wishlist, allorders, profile, login
+│   ├── register/
+│   ├── layout.tsx          # Root layout + providers
+│   ├── loading.tsx
+│   └── not-found.tsx
+├── components/
+│   ├── Context/            # AuthContext, CartContext, WishlistContext, ThemeContext
+│   ├── ui/                 # shadcn/ui components
+│   ├── Checkout/  Navbar/  Footer/  ProductCarousel/  ProductSlider/ ...
+├── interfaces/             # TypeScript models (product, cart, category)
+├── Helpers/                # formatPrice, etc.
+└── lib/                    # utils (cn helper)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/ammar-gomaa/Shop-Mart.git
+cd Shop-Mart
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## 🔌 API
 
-To learn more about Next.js, take a look at the following resources:
+The app uses the [Route Academy E-commerce API](https://ecommerce.routemisr.com) for products, categories, brands, auth, cart, wishlist and orders.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📌 What I Learned
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Structuring a real-world App Router project with route groups and server components that read `searchParams` for filtering.
+- Keeping cart and wishlist state consistent between the UI and a remote API.
+- Building an accessible, themeable component system on shadcn/ui and Radix.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by **[Ammar Gomaa](https://github.com/ammar-gomaa)**
